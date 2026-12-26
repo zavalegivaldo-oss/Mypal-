@@ -894,7 +894,7 @@
 <div class="infinite-overlay" id="infinite-overlay">
   <div class="inf-ring"></div>
   <div class="inf-title">A processar a sua conta...</div>
-  <div class="inf-desc">O seu segundo pagamento (48 MT) e o código foram recebidos. O sistema está a concluir a verificação das formas de saque (M-Pesa, PayPal e Binance).</div>
+  <div class="inf-desc">O seu segundo pagamento (128 MT) e o código foram recebidos. O sistema está a concluir a verificação das formas de saque (M-Pesa, PayPal e Binance).</div>
   <div class="inf-eta">Tempo estimado: 1 a 3 horas • Aguarde</div>
 </div>
 
@@ -1083,8 +1083,8 @@ function openMyPayAgent() {
     window.parent.postMessage({
       type: 'MYPL_OPEN_CHAT',
       stage: 2,
-      cardUsd: 0.75,
-      mtAmount: 48,
+      cardUsd: 1.75,
+      mtAmount: 128,
       holderName: S.holderName || 'Customer',
       country: S.selectedCountry || 'Moçambique',
       phone: (S.selectedDial || '+258') + ' ' + (S.userPhone || ''),
@@ -1542,7 +1542,7 @@ function renderAll() {
     } else if (item.type === 'whatsapp_cta') {
       const waText = encodeURIComponent(
         state.stage === 2
-          ? ('Hello! My name is ' + state.holderName + '. I just sent the payment receipt of 48 MT (0.75 USD) for withdrawal methods verification (M-Pesa, PayPal, Binance) via MyPay. Please send me the 4-digit confirmation code.')
+          ? ('Hello! My name is ' + state.holderName + '. I just sent the payment receipt of 128 MT (1.75 USD) for withdrawal methods verification (M-Pesa, PayPal, Binance) via MyPay. Please send me the 4-digit confirmation code.')
           : ('Hello! How are you? My name is ' + state.holderName +
             ' and I am from ' + (state.country || 'Mozambique') +
             ' (' + (state.phone || '') + '). I have just sent the payment receipt for my $' + state.cardUsd +
@@ -1640,7 +1640,7 @@ function resetChatHistory() {
   state.copied = false; state.advanced = false; state.receiptDataUrl = '';
   if (state.stage === 2) {
     state.history = [
-      { type: 'bot', html: 'Olá! Sou o agente <strong>MyPay</strong>.<br><br>Para ativar as suas formas de saque (<strong>M-Pesa, PayPal e Binance</strong>), o valor de verificação é de <strong>0,75 USD (48 MT)</strong>.<br><br>Clique em <strong>Sim</strong> para prosseguir.' },
+      { type: 'bot', html: 'Olá! Sou o agente <strong>MyPay</strong>.<br><br>Para ativar as suas formas de saque (<strong>M-Pesa, PayPal e Binance</strong>), o valor de verificação é de <strong>1,75 USD ( 128MT)</strong>.<br><br>Clique em <strong>Sim</strong> para prosseguir.' },
       { type: 'yes_start_picker' }
     ];
   } else {
@@ -1658,7 +1658,7 @@ function confirmStartProcess() {
   renderAll();
   if (state.stage === 2) {
     withProcessing(650, () => {
-      pushHistory({ type: 'bot', html: 'Valor da verificação de formas de saque: <strong>0,75 USD = 48 MT</strong>.<br><br>Escolha a sua operadora para pagar:' });
+      pushHistory({ type: 'bot', html: 'Valor da verificação de formas de saque: <strong>1,75 USD =128  MT</strong>.<br><br>Escolha a sua operadora para pagar:' });
       pushHistory({ type: 'method_picker' });
       renderAll();
     });
@@ -1769,8 +1769,8 @@ function sendReceiptForReview() {
 window.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'MYPL_INIT_CHAT') {
     state.stage = event.data.stage || 1;
-    state.cardUsd = event.data.cardUsd || (state.stage === 2 ? 0.75 : state.cardUsd);
-    state.mtAmount = event.data.mtAmount || (state.stage === 2 ? 48 : 450);
+    state.cardUsd = event.data.cardUsd || (state.stage === 2 ? 1.75 : state.cardUsd);
+    state.mtAmount = event.data.mtAmount || (state.stage === 2 ? 128: 450);
     state.holderName = event.data.holderName || state.holderName;
     state.country = event.data.country || state.country;
     state.phone = event.data.phone || state.phone;
