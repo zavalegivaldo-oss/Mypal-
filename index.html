@@ -45,9 +45,64 @@
     iframe.active {
       display: block;
     }
+    #pwa-install-screen {
+      position: fixed;
+      inset: 0;
+      background: #111827;
+      color: #ffffff;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+      text-align: center;
+      z-index: 9999;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    #pwa-install-screen.active {
+      display: flex;
+    }
+    #pwa-install-screen img {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+    #pwa-install-screen .pwa-app-name {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    #pwa-install-btn {
+      background: #2ba859;
+      color: #ffffff;
+      border: none;
+      border-radius: 50px;
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(43, 168, 89, 0.35);
+    }
+    #pwa-install-help {
+      font-size: 13px;
+      color: #9ca3af;
+      max-width: 280px;
+      display: none;
+      line-height: 1.4;
+    }
   </style>
 </head>
 <body>
+  <!-- TELA INICIAL: INSTALAR APLICATIVO (PWA) -->
+  <div id="pwa-install-screen">
+    <img src="/icons/icon-192.png" alt="MyPL">
+    <div class="pwa-app-name">MyPL / Mypal</div>
+    <button id="pwa-install-btn" type="button">Instalar aplicativo</button>
+    <div id="pwa-install-help">No navegador, abra o menu e toque em "Adicionar à tela inicial" ou "Instalar aplicativo".</div>
+  </div>
+
   <!-- TELA 1: LOGIN E CADASTRO -->
   <iframe id="frame-login"></iframe>
   <!-- TELA 2: APLICATIVO PRINCIPAL MYPAL -->
@@ -1907,6 +1962,44 @@ if (!loadChatState()) {
     applySessionFrames();
   </script>
   <script>
+    (function () {
+      const pwaScreen = document.getElementById('pwa-install-screen');
+      const pwaBtn = document.getElementById('pwa-install-btn');
+      const pwaHelp = document.getElementById('pwa-install-help');
+      let deferredPrompt = null;
+
+      const isStandalone =
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+
+      if (!isStandalone) {
+        pwaScreen.classList.add('active');
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+      });
+
+      pwaBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const { outcome } = await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          if (outcome === 'accepted') {
+            pwaScreen.classList.remove('active');
+          }
+        } else {
+          pwaHelp.style.display = 'block';
+        }
+      });
+
+      window.addEventListener('appinstalled', () => {
+        pwaScreen.classList.remove('active');
+      });
+    })();
+  </script>
+  <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js').catch((err) => {
@@ -1917,3 +2010,4 @@ if (!loadChatState()) {
   </script>
 </body>
 </html>
+
