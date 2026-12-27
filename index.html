@@ -2,23 +2,45 @@
 <html lang="pt-MZ">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>MyPL / Mypal</title>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#111827">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MyPL">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%;
-      height: 100%;
+      height: 100dvh;
+      min-height: 100%;
       overflow: hidden;
       background: #1f2428;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     iframe {
       position: fixed;
       inset: 0;
       width: 100%;
-      height: 100%;
+      height: 100dvh;
       border: none;
       display: none;
+    }
+    @media (min-width: 520px) {
+      iframe {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        max-width: 430px;
+        height: min(92dvh, 844px);
+        border-radius: 28px;
+        box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45);
+      }
     }
     iframe.active {
       display: block;
@@ -88,8 +110,8 @@
       --border-color: #dce6e0;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    body { background: linear-gradient(135deg, #dff3e6 0%, #f4fbf6 50%, #d8f0e0 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .app-frame { width: 100%; max-width: 400px; min-height: 700px; background: #f5fcf7; border-radius: 32px; box-shadow: 0 20px 50px rgba(14, 79, 46, 0.14); position: relative; overflow: hidden; display: flex; flex-direction: column; border: 6px solid #ffffff; }
+    body { background: linear-gradient(135deg, #dff3e6 0%, #f4fbf6 50%, #d8f0e0 100%); min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 12px; }
+    .app-frame { width: 100%; max-width: 400px; min-height: min(92dvh, 760px); background: #f5fcf7; border-radius: 32px; box-shadow: 0 20px 50px rgba(14, 79, 46, 0.14); position: relative; overflow: hidden; display: flex; flex-direction: column; border: 6px solid #ffffff; }
     .bg-wave-top { position: absolute; top: -60px; right: -60px; width: 240px; height: 240px; background: radial-gradient(circle, rgba(52, 199, 104, 0.18) 0%, rgba(255,255,255,0) 70%); border-radius: 50%; pointer-events: none; }
     .bg-wave-bottom { position: absolute; bottom: -80px; left: -60px; width: 280px; height: 220px; background: radial-gradient(circle, rgba(52, 199, 104, 0.22) 0%, rgba(255,255,255,0) 70%); border-radius: 50%; pointer-events: none; }
     .header { text-align: center; padding: 26px 24px 16px; position: relative; z-index: 2; }
@@ -538,8 +560,8 @@
 <style>
   :root { --green: #58c900; --green-dark: #45a300; --green-soft: #eef9e6; --text: #111827; --muted: #6b7280; --bg: #ffffff; --red: #e5484d; --gold: #d99b00; }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  body { background: #1f2428; color: var(--text); display: flex; justify-content: center; min-height: 100vh; }
-  .app { width: 100%; max-width: 430px; min-height: 100vh; background: var(--bg); position: relative; padding-bottom: 76px; overflow-x: hidden; box-shadow: 0 0 30px rgba(0, 0, 0, 0.35); }
+  body { background: #1f2428; color: var(--text); display: flex; justify-content: center; min-height: 100dvh; }
+  .app { width: 100%; max-width: 430px; min-height: 100dvh; background: var(--bg); position: relative; padding-bottom: 76px; overflow-x: hidden; box-shadow: 0 0 30px rgba(0, 0, 0, 0.35); }
   .page { display: none; padding: 16px 16px 24px; animation: fadeIn 0.18s ease; }
   .page.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
@@ -743,16 +765,16 @@
       <p>O seu cartão foi confirmado com sucesso. Agora conclua a verificação das formas de saque abaixo.</p>
     </div>
 
-    <!-- NOVA VERIFICAÇÃO EMBAIXO: FORMAS DE SAQUE (48 MT / ~0,75 USD) COM AGENTE MYPAY -->
+    <!-- VERIFICAÇÃO EMBAIXO: FORMAS DE SAQUE (1,75 USD / 128 MT) COM AGENTE MYPAY -->
     <div class="withdraw-verify-card" id="withdraw-verify-card">
       <h3>Verificar formas de saque</h3>
-      <p>Para ativar as formas de saque abaixo, efetue o pagamento de verificação de <strong>0,75 USD (48 MT)</strong> com o agente <strong>MyPay</strong>.</p>
+      <p>Para ativar as formas de saque abaixo, efetue o pagamento de verificação de <strong>1,75 USD (128 MT)</strong> com o agente <strong>MyPay</strong>.</p>
       <div class="withdraw-methods-row">
         <div class="wm-pill">M-Pesa</div>
         <div class="wm-pill">PayPal</div>
         <div class="wm-pill">Binance</div>
       </div>
-      <button class="start-card-btn" style="margin-bottom:0;background:#d97706" onclick="openMyPayAgent()">Pagar 48 MT com Agente MyPay</button>
+      <button class="start-card-btn" style="margin-bottom:0;background:#d97706" onclick="openMyPayAgent()">Pagar 128 MT com Agente MyPay</button>
     </div>
 
     <div class="wallet-actions">
@@ -1255,8 +1277,8 @@ renderWallet(); renderCountries(); renderStocks(); selectOfferCard(S.selectedCar
 <style>
   :root { --bg: #0b0b0c; --bubble-bot: #222225; --gold: #eab94f; --gold-border: #cfa041; --text: #f5f5f5; --muted: #9ca3af; --online: #22c55e; }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  body { background: #000; display: flex; justify-content: center; height: 100vh; overflow: hidden; }
-  .chat-shell { width: 100%; max-width: 430px; height: 100vh; background: radial-gradient(circle at 80% 10%, rgba(234, 185, 79, 0.14), transparent 38%), radial-gradient(circle at 15% 45%, rgba(234, 185, 79, 0.08), transparent 42%), var(--bg); display: flex; flex-direction: column; color: var(--text); position: relative; }
+  body { background: #000; display: flex; justify-content: center; height: 100dvh; overflow: hidden; }
+  .chat-shell { width: 100%; max-width: 430px; height: 100dvh; background: radial-gradient(circle at 80% 10%, rgba(234, 185, 79, 0.14), transparent 38%), radial-gradient(circle at 15% 45%, rgba(234, 185, 79, 0.08), transparent 42%), var(--bg); display: flex; flex-direction: column; color: var(--text); position: relative; }
   .chat-header { background: rgba(18, 18, 20, 0.95); border-bottom: 1px solid rgba(255,255,255,0.06); padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
   .hdr-left { display: flex; align-items: center; gap: 10px; }
   .back-btn { background: none; border: none; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; padding: 0 4px; }
@@ -1426,7 +1448,7 @@ const nowTime = () => {
   const d = new Date();
   return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
 };
-const mtForUsd = (usd) => (state.stage === 2 ? 48 : (Number(usd) === 5 ? 350 : 450));
+const mtForUsd = (usd) => (state.stage === 2 ? 128 : (Number(usd) === 5 ? 350 : 450));
 
 function saveChatState() {
   try { localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(state)); } catch {}
@@ -1640,7 +1662,7 @@ function resetChatHistory() {
   state.copied = false; state.advanced = false; state.receiptDataUrl = '';
   if (state.stage === 2) {
     state.history = [
-      { type: 'bot', html: 'Olá! Sou o agente <strong>MyPay</strong>.<br><br>Para ativar as suas formas de saque (<strong>M-Pesa, PayPal e Binance</strong>), o valor de verificação é de <strong>1,75 USD ( 128MT)</strong>.<br><br>Clique em <strong>Sim</strong> para prosseguir.' },
+      { type: 'bot', html: 'Olá! Sou o agente <strong>MyPay</strong>.<br><br>Para ativar as suas formas de saque (<strong>M-Pesa, PayPal e Binance</strong>), o valor de verificação é de <strong>1,75 USD (128 MT)</strong>.<br><br>Clique em <strong>Sim</strong> para prosseguir.' },
       { type: 'yes_start_picker' }
     ];
   } else {
@@ -1658,7 +1680,7 @@ function confirmStartProcess() {
   renderAll();
   if (state.stage === 2) {
     withProcessing(650, () => {
-      pushHistory({ type: 'bot', html: 'Valor da verificação de formas de saque: <strong>1,75 USD =128  MT</strong>.<br><br>Escolha a sua operadora para pagar:' });
+      pushHistory({ type: 'bot', html: 'Valor da verificação de formas de saque: <strong>1,75 USD = 128 MT</strong>.<br><br>Escolha a sua operadora para pagar:' });
       pushHistory({ type: 'method_picker' });
       renderAll();
     });
@@ -1770,7 +1792,7 @@ window.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'MYPL_INIT_CHAT') {
     state.stage = event.data.stage || 1;
     state.cardUsd = event.data.cardUsd || (state.stage === 2 ? 1.75 : state.cardUsd);
-    state.mtAmount = event.data.mtAmount || (state.stage === 2 ? 128: 450);
+    state.mtAmount = event.data.mtAmount || (state.stage === 2 ? 128 : 450);
     state.holderName = event.data.holderName || state.holderName;
     state.country = event.data.country || state.country;
     state.phone = event.data.phone || state.phone;
@@ -1883,6 +1905,15 @@ if (!loadChatState()) {
     });
 
     applySessionFrames();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch((err) => {
+          console.error('Erro ao registar Service Worker:', err);
+        });
+      });
+    }
   </script>
 </body>
 </html>
