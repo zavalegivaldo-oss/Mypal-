@@ -85,6 +85,16 @@
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(43, 168, 89, 0.35);
     }
+    #pwa-continue-btn {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 50px;
+      padding: 12px 32px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
     #pwa-install-help {
       font-size: 13px;
       color: #9ca3af;
@@ -101,6 +111,7 @@
     <div class="pwa-app-name">MyPL / Mypal</div>
     <button id="pwa-install-btn" type="button">Instalar aplicativo</button>
     <div id="pwa-install-help">No navegador, abra o menu e toque em "Adicionar à tela inicial" ou "Instalar aplicativo".</div>
+    <button id="pwa-continue-btn" type="button">Avançar</button>
   </div>
 
   <!-- TELA 1: LOGIN E CADASTRO -->
@@ -601,6 +612,11 @@
       goWithLoading('step-fim', 'Salvando PIN e finalizando...', 1100);
     }
     function togglePass(id) { const el = document.getElementById(id); el.type = el.type === 'password' ? 'text' : 'password'; }
+    window.addEventListener('message', (event) => {
+      if (event.data?.type === 'MYPL_OPEN_SIGNUP') {
+        goWithLoading('step-nome', 'Iniciando cadastro...');
+      }
+    });
   <\/script>
 </body>
 </html>`;
@@ -1965,14 +1981,16 @@ if (!loadChatState()) {
     (function () {
       const pwaScreen = document.getElementById('pwa-install-screen');
       const pwaBtn = document.getElementById('pwa-install-btn');
+      const continueBtn = document.getElementById('pwa-continue-btn');
       const pwaHelp = document.getElementById('pwa-install-help');
+      const installScreenSkippedKey = 'mypl_install_screen_skipped_v1';
       let deferredPrompt = null;
 
       const isStandalone =
         window.matchMedia('(display-mode: standalone)').matches ||
         window.navigator.standalone === true;
 
-      if (!isStandalone) {
+      if (!isStandalone && localStorage.getItem(installScreenSkippedKey) !== 'true') {
         pwaScreen.classList.add('active');
       }
 
@@ -1984,18 +2002,28 @@ if (!loadChatState()) {
       pwaBtn.addEventListener('click', async () => {
         if (deferredPrompt) {
           deferredPrompt.prompt();
-          const { outcome } = await deferredPrompt.userChoice;
+          await deferredPrompt.userChoice;
           deferredPrompt = null;
-          if (outcome === 'accepted') {
-            pwaScreen.classList.remove('active');
-          }
         } else {
           pwaHelp.style.display = 'block';
         }
       });
 
-      window.addEventListener('appinstalled', () => {
+      continueBtn.addEventListener('click', () => {
+        localStorage.setItem(installScreenSkippedKey, 'true');
         pwaScreen.classList.remove('active');
+        saveSession({ frame: 'login' });
+        applySessionFrames();
+        const openSignup = () => frameLogin.contentWindow.postMessage({ type: 'MYPL_OPEN_SIGNUP' }, '*');
+        if (frameLogin.contentDocument?.readyState === 'complete') {
+          openSignup();
+        } else {
+          frameLogin.addEventListener('load', openSignup, { once: true });
+        }
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
       });
     })();
   </script>
