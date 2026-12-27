@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>MyPL / Mypal</title>
+  <title>MyPal</title>
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#111827">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="MyPL">
+  <meta name="apple-mobile-web-app-title" content="MyPal">
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -107,8 +107,8 @@
 <body>
   <!-- TELA INICIAL: INSTALAR APLICATIVO (PWA) -->
   <div id="pwa-install-screen">
-    <img src="/icons/icon-192.png" alt="MyPL">
-    <div class="pwa-app-name">MyPL / Mypal</div>
+    <img src="/icons/icon-192.png" alt="MyPal">
+    <div class="pwa-app-name">MyPal</div>
     <button id="pwa-install-btn" type="button">Instalar aplicativo</button>
     <div id="pwa-install-help">No navegador, abra o menu e toque em "Adicionar à tela inicial" ou "Instalar aplicativo".</div>
     <button id="pwa-continue-btn" type="button">Avançar</button>
@@ -164,7 +164,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>MyPL - Aplicativo</title>
+  <title>MyPal - Aplicativo</title>
   <style>
     :root {
       --green-dark: #0e4f2e;
@@ -277,7 +277,7 @@
           </linearGradient>
         </defs>
       </svg>
-      <div class="brand-name">MyPL</div>
+      <div class="brand-name">MyPal</div>
       <div class="brand-subtitle" id="headerSubtitle">Sua plataforma de pagamentos<br>de forma simples e segura</div>
     </div>
     <div class="sheet">
@@ -405,15 +405,15 @@
           <div class="summary-row"><span>Senha:</span><strong>••••••••</strong></div>
           <div class="summary-row"><span>PIN de acesso:</span><strong>•••• (Configurado)</strong></div>
         </div>
-        <button type="button" class="btn-primary" onclick="enterMainApp('Ativando seu Cartão MyPL...')">Ir para meu Cartão</button>
+        <button type="button" class="btn-primary" onclick="enterMainApp('Ativando seu Cartão MyPal...')">Ir para meu Cartão</button>
       </div>
       <div class="screen" id="screen-cartao">
-        <div class="screen-title">Cartão MyPL</div>
+        <div class="screen-title">Cartão MyPal</div>
         <div class="screen-desc">Seu cartão digital está pronto</div>
         <div class="virtual-card">
-          <div class="virtual-card-top"><span>MyPL</span><span>VIRTUAL</span></div>
+          <div class="virtual-card-top"><span>MyPal</span><span>VIRTUAL</span></div>
           <div class="virtual-card-num">•••• •••• •••• 4829</div>
-          <div class="virtual-card-holder" id="cardHolderName">TITULAR MYPL</div>
+          <div class="virtual-card-holder" id="cardHolderName">TITULAR MyPal</div>
         </div>
         <button type="button" class="btn-primary" onclick="concluirParaApp()">Concluir</button>
       </div>
@@ -427,11 +427,11 @@
           <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
         </svg>
         <div class="google-title">Fazer login</div>
-        <div class="google-subtitle">Use sua Conta do Google para prosseguir no <strong>MyPL</strong></div>
+        <div class="google-subtitle">Use sua Conta do Google para prosseguir no <strong>MyPal</strong></div>
       </div>
       <form onsubmit="submitGoogleEmail(event)">
         <input type="email" class="google-input" id="googleEmailInput" placeholder="E-mail ou conta Google" required>
-        <div style="font-size: 12.5px; color: #5f6368; margin-top: 4px;">Após confirmar seu e-mail, você continuará o cadastro no MyPL.</div>
+        <div style="font-size: 12.5px; color: #5f6368; margin-top: 4px;">Após confirmar seu e-mail, você continuará o cadastro no MyPal.</div>
         <div class="google-actions">
           <button type="button" class="google-cancel" onclick="closeGoogleSite()">Cancelar</button>
           <button type="submit" class="google-next">Avançar</button>
@@ -441,7 +441,7 @@
     <div class="loading-screen" id="loadingScreen">
       <div class="loading-brand">
         <svg viewBox="0 0 100 84" fill="none"><path d="M18 26 L68 10 C72 9 76 12 76 16 L76 30 L18 30 Z" fill="#239e51"/><rect x="10" y="24" width="72" height="52" rx="14" fill="#2fb862"/><rect x="60" y="40" width="28" height="20" rx="10" fill="#239e51"/><circle cx="71" cy="50" r="6" fill="#ffffff"/><circle cx="71" cy="50" r="3" fill="#0e4f2e"/></svg>
-        <span>MyPL</span>
+        <span>MyPal</span>
       </div>
       <div class="loading-title" id="loadingTitle">Processando sua solicitação...</div>
       <div class="dot-spinner" id="dotSpinner"></div>
@@ -477,7 +477,7 @@
         document.getElementById('sumNome').textContent = u.nome || '-';
         document.getElementById('sumData').textContent = u.data || '-';
         document.getElementById('sumEmail').textContent = u.email || '-';
-        document.getElementById('cardHolderName').textContent = u.nome || 'TITULAR MYPL';
+        document.getElementById('cardHolderName').textContent = u.nome || 'TITULAR MyPal';
       }
     })();
     (function buildSpinner() {
@@ -499,7 +499,7 @@
       'step-senha': 'Passo 3 de 5<br>Proteja sua conta com senha',
       'step-pin': 'Passo 4 de 5<br>Configure seu PIN de segurança',
       'step-fim': 'Passo 5 de 5<br>Tudo pronto para começar',
-      cartao: 'Seu cartão digital MyPL<br>ativado com sucesso'
+      cartao: 'Seu cartão digital MyPal<br>ativado com sucesso'
     };
     function enterMainApp(message, delay = 1100) {
       const user = getSavedUser();
@@ -512,7 +512,7 @@
     function concluirParaApp() {
       const user = getSavedUser();
       if (!user) { alert('Crie sua conta primeiro na aba Cadastro.'); goWithLoading('step-nome', 'Abrindo cadastro...'); return; }
-      enterMainApp('Abrindo aplicativo Mypal...');
+      enterMainApp('Abrindo aplicativo MyPal...');
     }
     function goWithLoading(target, message, delay = 900) {
       const loading = document.getElementById('loadingScreen');
@@ -627,7 +627,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="theme-color" content="#58c900" />
-<title>Mypal</title>
+<title>MyPal</title>
 <style>
   :root { --green: #58c900; --green-dark: #45a300; --green-soft: #eef9e6; --text: #111827; --muted: #6b7280; --bg: #ffffff; --red: #e5484d; --gold: #d99b00; }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
@@ -864,11 +864,11 @@
     <div class="card-header"><h1>Cartões</h1><span class="unverified-badge" id="verify-status-badge">Não verificado</span></div>
     <div class="card-carousel" id="card-carousel" onscroll="syncCarouselFromScroll()">
       <div class="offer-card c7 selected" id="offer-7" onclick="selectOfferCard(7)">
-        <div class="offer-top"><div><div class="card-bal-label">Cartão Virtual MyPL</div><div class="offer-price">$7 USD</div></div><span class="offer-tag" id="offer-tag-7">Sem número • Pendente</span></div>
+        <div class="offer-top"><div><div class="card-bal-label">Cartão Virtual MyPal</div><div class="offer-price">$7 USD</div></div><span class="offer-tag" id="offer-tag-7">Sem número • Pendente</span></div>
         <div class="offer-bottom"><span id="offer-status-7">Conta não verificada</span><span>Plano 1 de 2</span></div>
       </div>
       <div class="offer-card c5" id="offer-5" onclick="selectOfferCard(5)">
-        <div class="offer-top"><div><div class="card-bal-label">Cartão Virtual MyPL</div><div class="offer-price">$5 USD</div></div><span class="offer-tag" id="offer-tag-5">Sem número • Pendente</span></div>
+        <div class="offer-top"><div><div class="card-bal-label">Cartão Virtual MyPal</div><div class="offer-price">$5 USD</div></div><span class="offer-tag" id="offer-tag-5">Sem número • Pendente</span></div>
         <div class="offer-bottom"><span id="offer-status-5">Conta não verificada</span><span>Plano 2 de 2</span></div>
       </div>
     </div>
@@ -955,7 +955,7 @@
   <section id="page-perfil" class="page">
     <div class="profile-nav"><button class="back-btn" onclick="switchTab('carteira')">‹</button><h1>Centro Pessoal</h1></div>
     <div class="profile-head">
-      <div class="profile-avatar">mypal</div>
+      <div class="profile-avatar">MyPal</div>
       <div>
         <div class="profile-email" id="profile-email-text">usuario@email.com</div>
         <div class="profile-id">ID: 341854 <span style="cursor:pointer" onclick="copyText('341854','ID 341854 copiado!')">⧉</span></div>
@@ -974,7 +974,7 @@
     <button class="nav-btn active" data-tab="carteira" onclick="switchTab('carteira')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M16 12h2"/></svg><span>Carteira</span></button>
     <button class="nav-btn" data-tab="cartao" onclick="switchTab('cartao')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span>Cartão</span></button>
     <button class="nav-btn" data-tab="transferir" onclick="switchTab('transferir')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.5 2.5 1.5-1 1.5-2.5 1.5-2.5.5-2.5 1.5 1 1.5 2.5 1.5 2.5-.5 2.5-1.5"/></svg><span>Transferir</span></button>
-    <button class="nav-btn" data-tab="mypalx" onclick="switchTab('mypalx')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4v16M17 4v16"/><rect x="5" y="8" width="4" height="6" rx="1"/><rect x="15" y="10" width="4" height="6" rx="1"/></svg><span>Mypal X</span></button>
+    <button class="nav-btn" data-tab="mypalx" onclick="switchTab('mypalx')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4v16M17 4v16"/><rect x="5" y="8" width="4" height="6" rx="1"/><rect x="15" y="10" width="4" height="6" rx="1"/></svg><span>MyPal X</span></button>
   </nav>
 </div>
 
@@ -1065,7 +1065,7 @@ const AGENTS_ONLINE = [
   { name: 'Bento Nhaca', role: 'Apoio ao Cliente', initials: 'BN' },
   { name: 'Inês Chissano', role: 'Especialista M-Pesa / e-Mola', initials: 'IC' },
   { name: 'Hélio Matavele', role: 'Atendimento Imediato', initials: 'HM' },
-  { name: 'Marta Sitoe', role: 'Consultora MyPL', initials: 'MS' },
+  { name: 'Marta Sitoe', role: 'Consultora MyPal', initials: 'MS' },
   { name: 'Rui Guirruta', role: 'Suporte de Aquisição', initials: 'RG' },
   { name: 'Amélia Langa', role: 'Gestora de Carteira', initials: 'AL' },
   { name: 'Dércio Mucavele', role: 'Agente Sénior', initials: 'DM' },

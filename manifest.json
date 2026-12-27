@@ -1,8 +1,8 @@
 
 {
-  "name": "Meu Aplicativo",
-  "short_name": "Meu App",
-  "description": "Meu aplicativo oficial",
+  "name": "MyPal",
+  "short_name": "MyPal",
+  "description": "MyPal official app",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
