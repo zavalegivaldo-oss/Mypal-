@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="MyPL">
-  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/mypal.jpeg">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -45,6 +45,62 @@
     iframe.active {
       display: block;
     }
+    .install-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(17, 24, 39, 0.72);
+    }
+    .install-screen[hidden] {
+      display: none;
+    }
+    .install-card {
+      width: min(86vw, 430px);
+      min-height: 48dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 28px 24px;
+      border-radius: 24px;
+      background: #ffffff;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+    .install-icon {
+      display: block;
+      width: min(38vw, 170px);
+      height: min(38vw, 170px);
+      object-fit: contain;
+    }
+    .install-title {
+      color: #0e4f2e;
+      font: 700 26px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .install-message {
+      min-height: 2.8em;
+      color: #5e7468;
+      font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .install-button {
+      width: 100%;
+      min-height: 54px;
+      border: 0;
+      border-radius: 14px;
+      background: #2ba859;
+      color: #ffffff;
+      cursor: pointer;
+      font: 700 15px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .install-button:disabled {
+      cursor: wait;
+      opacity: 0.7;
+    }
   </style>
 </head>
 <body>
@@ -54,9 +110,82 @@
   <iframe id="frame-app"></iframe>
   <!-- TELA 3: ABA DE ASSISTÊNCIA / CHAT DE PAGAMENTO -->
   <iframe id="frame-chat"></iframe>
+  <section id="install-screen" class="install-screen" role="dialog" aria-modal="true" aria-labelledby="install-title" aria-describedby="install-message">
+    <div class="install-card">
+      <img class="install-icon" src="/icons/mypal.jpeg" alt="Ícone Mypal">
+      <h1 id="install-title" class="install-title">Mypal</h1>
+      <p id="install-message" class="install-message" aria-live="polite">Instale o aplicativo para continuar.</p>
+      <button id="install-button" class="install-button" type="button">INSTALAR APLICATIVO</button>
+    </div>
+  </section>
 
   <script>
     const SESSION_KEY = 'mypl_session_state_v1';
+    const INSTALL_KEY = 'mypl_install_accepted_v1';
+    const frameLogin = document.getElementById('frame-login');
+    const frameApp = document.getElementById('frame-app');
+    const frameChat = document.getElementById('frame-chat');
+    const installScreen = document.getElementById('install-screen');
+    const installButton = document.getElementById('install-button');
+    const installMessage = document.getElementById('install-message');
+    let deferredInstallPrompt = null;
+    let appInstallCompleted = localStorage.getItem(INSTALL_KEY) === 'true'
+      || window.matchMedia('(display-mode: standalone)').matches
+      || navigator.standalone === true;
+    if (appInstallCompleted && localStorage.getItem(INSTALL_KEY) !== 'true') {
+      localStorage.setItem(INSTALL_KEY, 'true');
+    }
+
+    function finishInstallation() {
+      if (appInstallCompleted) return;
+      localStorage.setItem(INSTALL_KEY, 'true');
+      appInstallCompleted = true;
+      installScreen.hidden = true;
+      [frameLogin, frameApp, frameChat].forEach(frame => frame.removeAttribute('inert'));
+      applySessionFrames();
+    }
+
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+    });
+
+    window.addEventListener('appinstalled', finishInstallation);
+
+    installButton.addEventListener('click', async () => {
+      if (appInstallCompleted) return;
+      if (!deferredInstallPrompt) {
+        installMessage.textContent = 'A instalação não está disponível neste navegador. Use o menu do navegador e escolha “Instalar app” ou “Adicionar à tela inicial”.';
+        return;
+      }
+
+      const installPrompt = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      installButton.disabled = true;
+      try {
+        await installPrompt.prompt();
+        const result = await installPrompt.userChoice;
+        if (result.outcome === 'accepted') {
+          finishInstallation();
+        } else {
+          installButton.disabled = false;
+          installMessage.textContent = 'Instalação cancelada. Toque no botão para tentar novamente.';
+        }
+      } catch (error) {
+        console.error('Erro ao iniciar instalação do aplicativo:', error);
+        installButton.disabled = false;
+        installMessage.textContent = 'Não foi possível iniciar a instalação. Tente novamente.';
+      }
+    });
+
+    window.addEventListener('keydown', (event) => {
+      if (!appInstallCompleted && event.key === 'Escape') event.preventDefault();
+    });
+
+    installScreen.hidden = appInstallCompleted;
+    if (!appInstallCompleted) {
+      [frameLogin, frameApp, frameChat].forEach(frame => frame.setAttribute('inert', ''));
+    }
 
     function loadSession() {
       try {
@@ -1810,15 +1939,18 @@ if (!loadChatState()) {
 </body>
 </html>`;
 
-    const frameLogin = document.getElementById('frame-login');
-    const frameApp = document.getElementById('frame-app');
-    const frameChat = document.getElementById('frame-chat');
-
     frameLogin.srcdoc = htmlLogin;
     frameApp.srcdoc = htmlApp;
     frameChat.srcdoc = htmlChat;
 
     function applySessionFrames() {
+      if (!appInstallCompleted) {
+        frameLogin.classList.remove('active');
+        frameApp.classList.remove('active');
+        frameChat.classList.remove('active');
+        return;
+      }
+
       const s = loadSession();
       frameLogin.classList.remove('active');
       frameApp.classList.remove('active');
