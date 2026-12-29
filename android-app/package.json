@@ -1,0 +1,17 @@
+{
+  "name": "mypal-android-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android WebView wrapper for the official MYPAL website",
+  "scripts": {
+    "android:sync": "cap sync android",
+    "android:open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/core": "9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1"
+  }
+}
