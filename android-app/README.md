@@ -8,8 +8,8 @@ only a fallback redirect if the remote URL cannot be used.
 
 ## Build locally
 
-Requirements: Node.js 24, JDK 21, and Android SDK Platform 37 / Build Tools
-37.0.0.
+Requirements: Node.js 24, JDK 21, and Android SDK Platform 36 / Build Tools
+36.0.0.
 
 ```sh
 npm ci
