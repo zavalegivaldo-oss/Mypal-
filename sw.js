@@ -1,4 +1,4 @@
-const CACHE_NAME = "mypal-v2";
+const CACHE_NAME = "mypal-v3";
 
 const FILES = [
   "/",
