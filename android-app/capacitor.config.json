@@ -1,0 +1,13 @@
+{
+  "appId": "com.mypal.app",
+  "appName": "MYPAL",
+  "webDir": "www",
+  "server": {
+    "url": "https://mypal-cewh.vercel.app/",
+    "cleartext": false,
+    "allowNavigation": ["mypal-cewh.vercel.app"]
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

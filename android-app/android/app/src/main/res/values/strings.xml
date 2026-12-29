@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MYPAL</string>
+    <string name="title_activity_main">MYPAL</string>
+    <string name="package_name">com.mypal.app</string>
+    <string name="custom_url_scheme">com.mypal.app</string>
+</resources>
